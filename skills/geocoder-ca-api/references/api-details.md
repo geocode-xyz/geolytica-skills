@@ -63,9 +63,9 @@ Always pass `limit` with these and confirm the expected cost with the user first
 | Input | Request | List | Item shape |
 |---|---|---|---|
 | Canadian postal code | `locate=J7R3W7&showaddrs=1&moreinfo=1&limit=100` | `streets.street[]`, beside the `moreinfo` census fields | Object: `stno`, `adr`, `city`, `prov`, `full` |
-| US ZIP | `locate=90210&showaddrs=1&street=Rodeo Dr` | `streets.street[]` | String: `"218 RODEO DR N, BEVERLY HILLS, CA 90210"` (mixed case, some duplicates) |
+| US ZIP | `locate=90210&showaddrs=1&street=Rodeo Dr&limit=100` | `streets.street[]` | String: `"218 RODEO DR N, BEVERLY HILLS, CA 90210"` (mixed case, some duplicates) |
 
-Without `moreinfo=1`, a Canadian postal code returns only its point. In testing, `limit` capped the Canadian list but not the US one (`locate=90210&showaddrs=1&limit=5` returned 1,346 addresses), so narrow US ZIPs with `street=`.
+Without `moreinfo=1`, a Canadian postal code returns only its point. `limit` caps the list for both countries; always set it, since a whole US ZIP can hold over a thousand addresses (1,346 for 90210).
 
 ## Response fields
 

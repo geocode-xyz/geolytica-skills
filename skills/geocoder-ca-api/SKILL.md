@@ -64,7 +64,7 @@ curl -sG 'https://geocoder.ca/' \
 **Addresses in a postal code or ZIP (premium).** `locate=<postal code or ZIP>&showaddrs=1&limit=<n>`. Needs a token: without one the API returns `101` ("Authentication code missing"). Billed one credit per address returned, so confirm the expected count with the user first.
 
 - **Canadian postal code:** also send `moreinfo=1`; without it you get only the code's point and no list. The addresses arrive in `streets.street[]`, each an object with `stno`, `adr`, `city`, `prov` and `full` (e.g. `"324 14e Avenue , Deux-Montagnes, QC J7R3W7"`), next to the census geography. With `moreinfo=1`, `Dissemination_Area` came back as a list (`[{"dauid": …}, {}]`) instead of an object, so handle both shapes.
-- **US ZIP:** `showaddrs=1` alone returns the list, in `streets.street[]` as plain strings (`"9400 BRIGHTON WAY , BEVERLY HILLS, CA 90210-4799"`), in mixed case and with some duplicates; `street=` narrows it to one street. In testing, `limit` did not cap a US list: `locate=90210&showaddrs=1&limit=5` returned 1,346 addresses, and adding `street=Rodeo Dr` returned 198. Always narrow a US ZIP with `street=`, and count the result yourself.
+- **US ZIP:** `showaddrs=1` alone returns the list, in `streets.street[]` as plain strings (`"9400 BRIGHTON WAY , BEVERLY HILLS, CA 90210-4799"`), in mixed case and with some duplicates; `street=` narrows it to one street. `limit` caps the list for both countries (a whole ZIP can hold over a thousand addresses: 1,346 for 90210).
 
 **Autocomplete (premium).** `autocomplete=1&locate=1435 prince` returns Canadian address suggestions for a partial address. For a ready-made browser widget, use the `geocoder-ca-autocomplete` skill.
 
