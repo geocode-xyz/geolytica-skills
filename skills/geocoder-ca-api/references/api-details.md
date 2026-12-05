@@ -51,12 +51,21 @@ Endpoint: `https://geocoder.ca/` (GET or POST). Authoritative spec: https://geoc
 | Parameter | Returns |
 |---|---|
 | `autocomplete=1&locate=<partial>` | Canadian address suggestions |
-| `showaddrs=1` | Addresses for a postal code |
+| `showaddrs=1` | Addresses in a postal code or ZIP. Canadian codes also need `moreinfo=1`; US ZIPs take `street=` to narrow to one street. Needs `auth` (else `101`) |
 | `batchpostal=` | Several postal codes in one call |
 | `postalinpolygon=` | Postal codes inside a polygon |
 | `censusdatafromdauid=<dauid>` | Statistics Canada census data for a dissemination area |
 
 Always pass `limit` with these and confirm the expected cost with the user first.
+
+### `showaddrs` response
+
+| Input | Request | List | Item shape |
+|---|---|---|---|
+| Canadian postal code | `locate=J7R3W7&showaddrs=1&moreinfo=1&limit=100` | `streets.street[]`, beside the `moreinfo` census fields | Object: `stno`, `adr`, `city`, `prov`, `full` |
+| US ZIP | `locate=90210&showaddrs=1&street=Rodeo Dr&limit=100` | `streets.street[]` | String: `"218 RODEO DR N, BEVERLY HILLS, CA 90210"` (mixed case, some duplicates) |
+
+Without `moreinfo=1`, a Canadian postal code returns only its point. `limit` caps the list for both countries; always set it, since a whole US ZIP can hold over a thousand addresses (1,346 for 90210).
 
 ## Response fields
 

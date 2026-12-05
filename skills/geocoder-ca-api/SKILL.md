@@ -61,6 +61,11 @@ curl -sG 'https://geocoder.ca/' \
 
 **Census data (Canada).** Take `Dissemination_Area.dauid` from a lookup and request `censusdatafromdauid=<dauid>` (premium, billed per item).
 
+**Addresses in a postal code or ZIP (premium).** `locate=<postal code or ZIP>&showaddrs=1&limit=<n>`. Needs a token: without one the API returns `101` ("Authentication code missing"). Billed one credit per address returned, so confirm the expected count with the user first.
+
+- **Canadian postal code:** also send `moreinfo=1`; without it you get only the code's point and no list. The addresses arrive in `streets.street[]`, each an object with `stno`, `adr`, `city`, `prov` and `full` (e.g. `"324 14e Avenue , Deux-Montagnes, QC J7R3W7"`), next to the census geography. With `moreinfo=1`, `Dissemination_Area` came back as a list (`[{"dauid": …}, {}]`) instead of an object, so handle both shapes.
+- **US ZIP:** `showaddrs=1` alone returns the list, in `streets.street[]` as plain strings (`"9400 BRIGHTON WAY , BEVERLY HILLS, CA 90210-4799"`), in mixed case and with some duplicates; `street=` narrows it to one street. `limit` caps the list for both countries (a whole ZIP can hold over a thousand addresses: 1,346 for 90210).
+
 **Autocomplete (premium).** `autocomplete=1&locate=1435 prince` returns Canadian address suggestions for a partial address. For a ready-made browser widget, use the `geocoder-ca-autocomplete` skill.
 
 ## Interpreting results
@@ -90,9 +95,11 @@ JSON errors look like `{"error": {"code": "008", "description": "..."}}`. Most e
 | 008 | No results | Check spelling; use any `suggestion` returned |
 | 009 | Lat/long out of range | Check coordinate order (`latt` first) |
 | 010 | Intersection incomplete | Supply two streets, city and province |
-| 101 | Ambiguous input | Pick from the returned possible cities, or ask the user (not seen in testing; ambiguous city names were resolved silently) |
+| 101 | Ambiguous input, or a premium function called without a token | Without a token on a premium function (e.g. `showaddrs`), the description is "Authentication code missing": add `auth`. Otherwise pick from the returned possible cities, or ask the user (ambiguous city names were resolved silently in testing) |
 
 ## Batch work
+
+Non-profits that credit the service can get free access, including an API key whitelisted for unlimited non-profit use: see https://geocoder.ca/?freedata=1 for the conditions and how to apply.
 
 For more than a few hundred addresses, don't loop over the API on the free port. Suggest the batch tool (https://geocoder.ca/batch), an unlimited plan, or a licensed dataset (https://geocoder.ca/pricing). With a paid token, see `references/commandline.md` for a throttled CSV loop.
 

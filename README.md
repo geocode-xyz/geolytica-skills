@@ -45,7 +45,7 @@ Both API skills include `references/` files that the agent loads only when neede
 
 ## Prerequisites
 
-- **Geocoder.ca:** an auth token from [geocoder.ca](https://geocoder.ca/?register=1) (free non-commercial tier available; pay-per-use and unlimited plans at [geocoder.ca/pricing](https://geocoder.ca/pricing)). Store it in `GEOCODER_CA_AUTH`.
+- **Geocoder.ca:** an auth token from [geocoder.ca](https://geocoder.ca/?register=1) (free access for non-profits that credit the service, see [the conditions](https://geocoder.ca/?freedata=1); pay-per-use and unlimited plans at [geocoder.ca/pricing](https://geocoder.ca/pricing)). Store it in `GEOCODER_CA_AUTH`.
 - **Geocode.xyz:** an auth key from [geocode.xyz](https://geocode.xyz/new_account). Store it in `GEOCODE_XYZ_AUTH`.
 
 Both services also answer unauthenticated requests on a throttled free port, which is fine for trying things out but not for production.
